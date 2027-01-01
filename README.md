@@ -34,11 +34,16 @@ chip's own repository does not know which machines use it.
 
 One line, from left to right:
 
+```mermaid
+flowchart LR
+  c1[6502-python] ==> c2[6502-rust] ==> c3[6502-rust-fast]
+  m1([famicom-python]) ==> m2([famicom-rust]) ==> m3([famicom-rust-fast]) ==> m4([famicom-rust-turbo])
+  c1 --> m1
+  c2 --> m2
 ```
-6502-python  ->  6502-rust  ->  6502-rust-fast
-     |               |                |
-famicom-python -> famicom-rust -> famicom-rust-fast -> famicom-rust-turbo
-```
+
+[docs/map.md](docs/map.md) has the whole family in pictures: which chip is in which machine, how far each
+one has come, and how the chips themselves are related.
 
 Inside the code the name has underscores (`famicom_python`, `famicom_rust`). A few crates are called
 otherwise; each README says how to use it.
@@ -74,12 +79,22 @@ dates and commits, in `docs/status.md` or `docs/validation.md`.
 The checks are checked too: small mistakes are put into the code on purpose, and the tests have to find
 them.
 
+## Made with AI
+
+These projects are developed with extensive AI assistance. One person decides what is built and what
+counts as good enough; AI models, mostly Anthropic's Claude, write most of the code, the tests and the
+documents. That is how this many emulators came about in months.
+
+So please do not take a claim on trust because it reads well. The claims rest on the tests, not on
+review, and each README says what its tests can show and what they cannot. If you find a mistake, it is
+worth reporting.
+
 ## Licences
 
 The emulators are under the MIT licence. Nothing is copied or translated from
 emulators under the GPL; where one is used for comparison, it is run as a separate program. Most
-projects name their sources in `docs/provenance.md`, the others in the README. Console makers' firmware and games are never
-included.
+projects name their sources in `docs/provenance.md`, the others in the README. Console makers'
+firmware and games are never included.
 
 ## Where to begin
 
