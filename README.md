@@ -40,7 +40,13 @@ flowchart LR
   m1([famicom-python]) ==> m2([famicom-rust]) ==> m3([famicom-rust-fast]) ==> m4([famicom-rust-turbo])
   c1 --> m1
   c2 --> m2
+  c2 --> m3
+  c3 --> m4
 ```
+
+A thick arrow leads to the next step. A thin one means "is used by". The names need not match: a machine
+takes the fast version of a chip where that was tried and pays, and the plain one otherwise. Only machines
+have a `-turbo` step so far, because most of the work that can be skipped unseen lies between the chips.
 
 [docs/map.md](docs/map.md) has the whole family in pictures: which chip is in which machine, how far each
 one has come, and how the chips themselves are related.

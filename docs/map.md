@@ -6,7 +6,8 @@ first view and "came before" in the last one.
 
 ## 1. Which chip is in which machine
 
-The Python versions. The Rust versions are joined the same way.
+The Python versions. In Rust the same chips meet in the same machines, but not always at the same step:
+view 2 shows two examples.
 
 ```mermaid
 flowchart LR
@@ -36,9 +37,9 @@ machines.
 Six chips are in no public machine yet: the processors `i8080`, `m6800`, `m68000`, `sh2` and
 `arm7tdmi`, and the sound chip `sn76489`.
 
-## 2. One machine, every step
+## 2. Two machines, every step
 
-The PC Engine. A thin arrow means "is used by". A thick one leads to the next step, which is
+First the PC Engine. A thin arrow means "is used by". A thick one leads to the next step, which is
 checked against the one before it. In Rust the sound chip is part of the machine, without a repository of
 its own.
 
@@ -69,6 +70,24 @@ flowchart LR
   end
   pce1 ==>|the next step| pce2
   pce2 ==>|the next step| pce3
+```
+
+The Famicom takes the plain version of a chip where no fast one exists, or where nobody has shown that it
+pays. Two of its four chips, to keep the picture small:
+
+```mermaid
+flowchart LR
+  c1[6502-python] ==> c2[6502-rust] ==> c3[6502-rust-fast]
+  s1[ym2413-python] ==> s2[ym2413-rust] ==> s3[ym2413-rust-fast]
+  m1([famicom-python]) ==> m2([famicom-rust]) ==> m3([famicom-rust-fast]) ==> m4([famicom-rust-turbo])
+  c1 --> m1
+  s1 --> m1
+  c2 --> m2
+  s2 --> m2
+  c2 --> m3
+  s2 --> m3
+  c3 --> m4
+  s3 --> m4
 ```
 
 ## 3. How far each one has come
