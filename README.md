@@ -40,8 +40,8 @@ One line, from left to right:
 famicom-python -> famicom-rust -> famicom-rust-fast -> famicom-rust-turbo
 ```
 
-The Python package has underscores and ends in `_python` (`famicom_python`). The Rust crate usually has
-the name without the ending.
+Inside the code the name has underscores (`famicom_python`, `famicom_rust`). A few crates are called
+otherwise; each README says how to use it.
 
 ## How a mistake is mended
 
@@ -60,7 +60,7 @@ So each rule in a specification says where it comes from:
 
 | Tag | Meaning |
 | --- | --- |
-| `MEASURED` | measured on hardware, or on a simulation of the chip, which is then named |
+| `MEASURED` | measured on real hardware |
 | `DIE` | read from the chip itself, or from a model made from it |
 | `TEST ROM` | a test program whose results are known from real machines |
 | `DOC` | a document, named, with the page where possible |
@@ -68,17 +68,17 @@ So each rule in a specification says where it comes from:
 | `FITTED` | a value chosen because it makes named tests pass |
 | `HYPOTHESIS` | a reasoned guess, and what would settle it |
 
-What is not known is written down where it matters, not hidden. Each project keeps its numbers, with
-dates and commits, in `docs/status.md` and `docs/validation.md`.
+What is not known is written down where it matters, not hidden. Most projects keep their numbers, with
+dates and commits, in `docs/status.md` or `docs/validation.md`.
 
 The checks are checked too: small mistakes are put into the code on purpose, and the tests have to find
 them.
 
 ## Licences
 
-The family is under the MIT licence, and every file says so. Nothing is copied or translated from
-emulators under the GPL; where one is used for comparison, it is run as a separate program. Each
-project names its sources in `docs/provenance.md`. Console makers' firmware and games are never
+The emulators are under the MIT licence. Nothing is copied or translated from
+emulators under the GPL; where one is used for comparison, it is run as a separate program. Most
+projects name their sources in `docs/provenance.md`, the others in the README. Console makers' firmware and games are never
 included.
 
 ## Where to begin
